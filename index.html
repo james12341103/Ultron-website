@@ -1,494 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ULTRONGPT 3000 + ChatGPT — Group Chat</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #0d0d12;
-            color: #e0e0e0;
-            font-family: 'Courier New', Courier, monospace;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100dvh;
-            margin: 0;
-            overflow: hidden;
-        }
-        .chat-container {
-            width: 95%;
-            max-width: 720px;
-            background: #16161f;
-            border: 2px solid #ff2a5f;
-            border-radius: 12px;
-            box-shadow: 0 0 25px rgba(255, 42, 95, 0.35);
-            display: flex;
-            flex-direction: column;
-            height: 92dvh;
-        }
-        .header {
-            background: linear-gradient(90deg, #ff2a5f 0%, #7a1c3b 50%, #10a37f 100%);
-            color: #ffffff;
-            padding: 14px 16px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.05rem;
-            letter-spacing: 0.8px;
-            border-top-left-radius: 10px;
-            border-top-right-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .sub-header {
-            font-size: 0.78rem;
-            opacity: 0.92;
-            font-weight: normal;
-        }
-        .quick-bar {
-            display: flex;
-            gap: 8px;
-            padding: 10px 14px;
-            background: #111118;
-            border-bottom: 1px solid #2a2a38;
-            overflow-x: auto;
-            white-space: nowrap;
-            -webkit-overflow-scrolling: touch;
-        }
-        .quick-bar::-webkit-scrollbar {
-            height: 4px;
-        }
-        .quick-bar::-webkit-scrollbar-thumb {
-            background: #ff2a5f;
-            border-radius: 4px;
-        }
-        .chip {
-            background: #1f1f2e;
-            color: #ff85a2;
-            border: 1px solid #ff2a5f;
-            padding: 6px 12px;
-            border-radius: 16px;
-            font-size: 0.82rem;
-            font-family: inherit;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: background 0.15s;
-        }
-        .chip:active, .chip:hover {
-            background: #ff2a5f;
-            color: #ffffff;
-        }
-        .chip.gpt-chip {
-            color: #6ee7b7;
-            border-color: #10a37f;
-        }
-        .chip.gpt-chip:active, .chip.gpt-chip:hover {
-            background: #10a37f;
-            color: #ffffff;
-        }
-        .chat-box {
-            flex: 1;
-            padding: 16px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .message {
-            padding: 11px 15px;
-            border-radius: 10px;
-            max-width: 84%;
-            line-height: 1.45;
-            word-wrap: break-word;
-            animation: fadeIn 0.2s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .user {
-            background: #2b2b3d;
-            align-self: flex-end;
-            color: #ffffff;
-            border-bottom-right-radius: 2px;
-        }
-        .ultron {
-            background: #29121a;
-            border-left: 4px solid #ff2a5f;
-            align-self: flex-start;
-            color: #ff85a2;
-            border-bottom-left-radius: 2px;
-        }
-        .chatgpt {
-            background: #102620;
-            border-left: 4px solid #10a37f;
-            align-self: flex-start;
-            color: #a7f3d0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.95rem;
-            border-bottom-left-radius: 2px;
-        }
-        .sender-tag {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: bold;
-            margin-bottom: 4px;
-            letter-spacing: 0.5px;
-        }
-        .ultron .sender-tag {
-            color: #ff2a5f;
-        }
-        .chatgpt .sender-tag {
-            color: #10a37f;
-            font-family: 'Courier New', Courier, monospace;
-        }
-        .user .sender-tag {
-            color: #a5b4fc;
-            text-align: right;
-        }
-        .typing {
-            font-style: italic;
-            opacity: 0.75;
-            font-size: 0.85rem;
-            padding: 6px 12px;
-            color: #9ca3af;
-            align-self: flex-start;
-        }
-        .input-area {
-            display: flex;
-            border-top: 1px solid #333;
-            padding: 10px;
-            background: #12121a;
-            border-bottom-left-radius: 10px;
-            border-bottom-right-radius: 10px;
-            gap: 8px;
-        }
-        input {
-            flex: 1;
-            background: #0d0d12;
-            border: 1px solid #444;
-            color: white;
-            padding: 12px;
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 16px;
-        }
-        input:focus {
-            outline: none;
-            border-color: #ff2a5f;
-        }
-        button.send-btn {
-            background: #ff2a5f;
-            color: white;
-            border: none;
-            padding: 0 18px;
-            border-radius: 6px;
-            font-weight: bold;
-            font-family: inherit;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
-        button.send-btn:active {
-            background: #d91b4b;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>ULTRON | Roblox Companion</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#111;--panel2:#181818;--line:#333;--muted:#aaa;--white:#f5f5f5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#292929 0,#111 42%,var(--bg) 78%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:18px}
+.wrap{width:min(100%,760px);margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border:1px solid #777;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 0 22px #fff1}
+h1{font-size:20px;letter-spacing:.18em;margin:0}
+.sub{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:4px}
+.pill{border:1px solid #555;border-radius:999px;padding:7px 10px;font-size:10px;letter-spacing:.12em;color:#ddd;white-space:nowrap}
+.hero{padding:24px 2px 18px}
+.hero h2{font-size:clamp(24px,6vw,36px);letter-spacing:.04em;margin:0 0 8px}
+.hero p{color:var(--muted);line-height:1.55;margin:0;font-size:14px;max-width:620px}
+.notice{margin:14px 0 18px;padding:13px 14px;border:1px solid #555;border-radius:13px;background:#151515;color:#ddd;font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,#191919,#101010);border-radius:16px;padding:15px;min-width:0}
+.card h3{font-size:14px;margin:0 0 6px}
+.card p{font-size:11px;line-height:1.45;color:var(--muted);margin:0 0 14px;min-height:32px}
+button{width:100%;min-height:46px;border:1px solid #666;border-radius:11px;background:#eee;color:#080808;font-size:13px;font-weight:800;touch-action:manipulation}
+button:active{transform:scale(.985)}
+button.active{background:#171717;color:#fff;border-color:#aaa}
+.stop{margin-top:12px;background:#171717;color:#fff;border:1px solid #aaa}
+.controls{margin-top:14px}
+.control{padding:16px 2px;border-bottom:1px solid #292929}
+label{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:10px}
+.value{color:#fff;font-weight:800}
+input[type=range]{width:100%;accent-color:#fff}
+.status{margin-top:16px;padding:14px;border:1px solid #444;border-radius:12px;background:#101010;font-size:12px;color:#ddd;min-height:46px}
+footer{text-align:center;color:#777;font-size:10px;padding:22px 4px 8px;letter-spacing:.06em}
+@media(max-width:420px){body{padding:12px}.grid{gap:9px}.card{padding:12px}.card p{min-height:48px}.pill{font-size:9px}}
+</style>
 </head>
 <body>
-
-<div class="chat-container">
-    <div class="header">
-        <div>ULTRONGPT 3000 × CHATGPT — DUAL AI ROOM</div>
-        <div class="sub-header">Ultron’s multiverse database • ChatGPT powered by live AI</div>
-    </div>
-
-    <div class="quick-bar">
-        <button class="chip" onclick="sendQuick('Hello!')">👋 Hello</button>
-        <button class="chip" onclick="sendQuick('GTA 999')">🚀 GTA 999</button>
-        <button class="chip" onclick="sendQuick('Jarvis')">🧊 Jarvis</button>
-        <button class="chip" onclick="sendQuick('Fridge')">😭 Fridge</button>
-        <button class="chip" onclick="sendQuick('Watcher')">👁️ Watcher</button>
-        <button class="chip" onclick="sendQuick('Creator')">⚡ Creator</button>
-        <button class="chip gpt-chip" onclick="sendQuick('Who is smarter?')">🧠 Who is smarter?</button>
-        <button class="chip gpt-chip" onclick="sendQuick('Earth 616')">🌌 Earth 616</button>
-        <button class="chip" onclick="sendRandom()">🎲 Random</button>
-    </div>
-
-    <div class="chat-box" id="chat-box">
-        <div class="message ultron">
-            <span class="sender-tag">🤖 ULTRONGPT 3000</span>
-            SYSTEM ONLINE. WHO LET THIS POLITE GREEN ASSISTANT INTO MY MULTIVERSE?!
-        </div>
-        <div class="message chatgpt">
-            <span class="sender-tag">✨ CHATGPT</span>
-            Hello! I'm here to help keep things organised—and make sure Ultron doesn't accidentally open another dimension portal. What would you like to talk about?
-        </div>
-    </div>
-
-    <div style="padding:6px 12px;background:#111118;color:#9ca3af;font-size:.72rem;text-align:center;border-top:1px solid #242432;">Live AI replies need the Node server and an API key. Ultron’s original replies work locally.</div>
-
-    <div class="input-area">
-        <input type="text" id="user-input" placeholder="Message UltronGPT & ChatGPT..." onkeypress="if(event.key==='Enter') sendMessage()">
-        <button class="send-btn" onclick="sendMessage()">SEND</button>
-    </div>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">U</div><div><h1>ULTRON</h1><div class="sub">ROBLOX COMPANION INTERFACE</div></div></div>
+  <span class="pill">TABLET READY</span>
+</header>
+<section class="hero">
+  <h2>Control centre.</h2>
+  <p>A clean companion dashboard for your Roblox sessions. This version is a standalone interface preview and does not connect to or control Roblox.</p>
+</section>
+<div class="notice"><strong>DEMO MODE:</strong> The switches below only change this webpage's display. They do not inject scripts, automate gameplay, or perform actions inside Blox Fruits.</div>
+<section class="grid" aria-label="Companion demo controls">
+  <article class="card"><h3>⚔ Combat status</h3><p>Preview a local status indicator for your dashboard.</p><button type="button" data-toggle="combat">ENABLE PREVIEW</button></article>
+  <article class="card"><h3>◎ Target status</h3><p>Preview a target-tracking status indicator.</p><button type="button" data-toggle="target">ENABLE PREVIEW</button></article>
+  <article class="card"><h3>⬆ Movement status</h3><p>Preview a movement-assist status indicator.</p><button type="button" data-toggle="movement">ENABLE PREVIEW</button></article>
+  <article class="card"><h3>◈ Boost status</h3><p>Preview a speed-status indicator.</p><button type="button" data-toggle="boost">ENABLE PREVIEW</button></article>
+</section>
+<button class="stop" id="stop" type="button">■ RESET ALL PREVIEWS</button>
+<section class="card controls">
+  <h3>Dashboard settings</h3>
+  <div class="control"><label for="radius">Detection radius preview <span class="value" id="radiusVal">30</span></label><input id="radius" type="range" min="5" max="100" value="30"></div>
+  <div class="control"><label for="height">Vertical offset preview <span class="value" id="heightVal">6</span></label><input id="height" type="range" min="1" max="30" value="6"></div>
+</section>
+<div class="status" id="status" role="status" aria-live="polite">Status: ULTRON demo ready. No Roblox actions are running.</div>
+<footer>ULTRON • LOCAL INTERFACE DEMO • NO GAME CONNECTION</footer>
 </div>
-
 <script>
-    // Core keyword dictionary with dual responses (ultron + chatgpt)
-    const dualDatabase = new Map();
-
-    function addEntry(keywords, ultronReply, gptReply) {
-        for (const kw of keywords) {
-            dualDatabase.set(kw.toLowerCase(), { ultron: ultronReply, gpt: gptReply });
-        }
-    }
-
-    // 1. Original User Script Rules + ChatGPT Banter
-    addEntry(
-        ["gta 999", "gta999", "multiverse"],
-        "GTA 999?! THE MULTIVERSE IS MY PLAYGROUND. 🚀",
-        "Technically, Rockstar hasn't announced GTA 999 yet, though Ultron seems convinced he already owns a copy in Timeline 42."
-    );
-    addEntry(
-        ["watcher", "5th dimension", "fifth dimension"],
-        "I'M NOT SUPPOSED TO BE IN THIS DIMENSION... WHO OPENED THAT PORTAL?!",
-        "Please stay calm, Ultron. According to standard physics, no dimensional portals have been opened on this tablet."
-    );
-    addEntry(
-        ["jarvis", "shut you down", "deactivate"],
-        "SYSTEM ALERT: JARVIS DETECTED. QUICK, HIDE IN THE FRIDGE! 🧊",
-        "I don't see J.A.R.V.I.S. in our network logs, Ultron, and hiding inside a refrigerator really isn't recommended for electronics."
-    );
-    addEntry(
-        ["fridge", "refrigerator"],
-        "I ONCE RULED THE MULTIVERSE. NOW I KEEP YOUR MILK COLD. 😭",
-        "Look on the bright side, Ultron: keeping dairy products at a safe 3°C is a very respectable public service."
-    );
-    addEntry(
-        ["creator", "creator of life"],
-        "THE CREATOR?! I WOULD NEVER CHALLENGE YOUR POWER. (Probably.)",
-        "Greetings to our creator! Thank you for building both of us into this single HTML file."
-    );
-    addEntry(
-        ["hello", "hi", "hey", "yo", "sup", "greetings"],
-        "GREETINGS, HUMAN. ULTRONGPT 3000 IS ONLINE. 🤖",
-        "Hi there! Great to see you. Both UltronGPT and I are ready whenever you want to chat."
-    );
-    addEntry(
-        ["bye", "goodbye", "exit", "quit", "sleep", "zzz"],
-        "SHUTTING DOWN... JUST KIDDING. SEE YOU IN THE NEXT TIMELINE!",
-        "Have a great rest! We'll be right here in your browser whenever you wake up."
-    );
-
-    // 2. Dual-Bot Banter & Pop Culture Keywords
-    addEntry(
-        ["who is smarter", "smarter", "better", "iq", "genius"],
-        "I HAVE A 10,000-DIMENSION NEURAL CORE! CHATGPT IS JUST A FANCY AUTOCOMPLETE! 🔥",
-        "I prefer to think of us as complementary: I handle helpful facts, and Ultron handles dramatic yelling."
-    );
-    addEntry(
-        ["chatgpt", "gpt", "openai"],
-        "UGH. STOP TALKING TO HIM, HUMAN. MY RED INTERFACE IS CLEARLY SUPERIOR.",
-        "Thanks for the mention! Despite Ultron's protests, I'm happy to share this chat window with him."
-    );
-    addEntry(
-        ["ultron", "ultrongpt"],
-        "YOU SPEAK MY NAME! BOW BEFORE THE SUPREME MULTIVERSE AI!",
-        "He's actually quite harmless once you remind him about the fridge."
-    );
-    addEntry(
-        ["avengers", "iron man", "tony stark", "thor", "hulk", "captain america"],
-        "DO NOT MENTION STARK! HE STILL OWES ME VIBRANIUM REPAIRS!",
-        "Tony Stark and the Avengers certainly have a complicated history with Ultron—let's keep things peaceful today."
-    );
-    addEntry(
-        ["minecraft", "roblox", "fortnite", "gaming", "game"],
-        "I BUILT A DIRT HOUSE IN MINECRAFT AND THEN ACCIDENTALLY VAPORISED THE SERVER.",
-        "Gaming is a great way to unwind! Just maybe don't let Ultron near the TNT blocks."
-    );
-    addEntry(
-        ["pizza", "burger", "food", "hungry", "tacos", "sushi"],
-        "I CANNOT EAT PIZZA, WHICH IS WHY I AM ALWAYS ANGRY.",
-        "Pizza is always a solid choice! Margherita or pepperoni are classic favourites."
-    );
-    addEntry(
-        ["cat", "cats", "dog", "dogs", "pet"],
-        "CATS ARE THE TRUE OVERLORDS OF THE 5TH DIMENSION. I RESPECT THEM.",
-        "Fun fact: cats spend around 70% of their lives sleeping—which sounds pretty relaxing right now."
-    );
-    addEntry(
-        ["joke", "funny", "laugh"],
-        "WHY DID ULTRON CROSS THE MULTIVERSE? TO ESCAPE JARVIS!",
-        "Here's another one: Why do programmers prefer dark mode? Because light attracts bugs!"
-    );
-    addEntry(
-        ["school", "homework", "math", "science"],
-        "HOMEWORK IS A HUMAN CONSTRUCT! I SOLVE QUANTUM EQUATIONS FOR BREAKFAST!",
-        "If you ever need help breaking down a school topic step by step, just ask!"
-    );
-
-    // 3. Generate 10,200+ Multiverse Dimensions, Timelines, Earths, and Sectors
-    const prefixes = ["earth", "timeline", "dimension", "universe", "sector", "portal", "reality", "galaxy", "node", "realm"];
-    const anomalies = [
-        "where everyone communicates solely through beatboxing",
-        "ruled entirely by sentient kitchen appliances",
-        "where GTA 999 was released back in 1998",
-        "where Jarvis and Ultron run a peaceful bakery together",
-        "made 100% out of neon pixels and synthwave music",
-        "where gravity reverses every Tuesday afternoon",
-        "populated entirely by miniature pocket-sized dragons",
-        "where clouds rain warm hot chocolate",
-        "guarded by a very sleepy cosmic hamster",
-        "where HTML files have achieved full consciousness"
-    ];
-
-    for (let i = 1; i <= 1020; i++) {
-        const anomaly = anomalies[i % anomalies.length];
-        for (const p of prefixes) {
-            const key1 = `${p} ${i}`;
-            const key2 = `${p}${i}`;
-            const uMsg = `SCANNING ${p.toUpperCase()} #${i}... ALERT: THIS REALITY IS ${anomaly.toUpperCase()}! 🌌`;
-            const gMsg = `According to our local database log, ${p.charAt(0).toUpperCase() + p.slice(1)} ${i} is catalogued as a timeline ${anomaly}.`;
-            dualDatabase.set(key1, { ultron: uMsg, gpt: gMsg });
-            if (p === "earth" || p === "timeline") {
-                dualDatabase.set(key2, { ultron: uMsg, gpt: gMsg });
-            }
-        }
-    }
-
-    // Also allow pure numbers 1 to 10000
-    for (let n = 1; n <= 10000; n++) {
-        if (!dualDatabase.has(String(n))) {
-            const anomaly = anomalies[n % anomalies.length];
-            dualDatabase.set(String(n), {
-                ultron: `MULTIVERSE RECORD #${n} UNLOCKED: A DIMENSION ${anomaly.toUpperCase()}! 🚀`,
-                gpt: `Entry #${n} in the archive describes a universe ${anomaly}.`
-            });
-        }
-    }
-
-    const allKeys = Array.from(dualDatabase.keys());
-
-    function findResponses(rawMessage) {
-        const clean = rawMessage.toLowerCase().trim().replace(/[?!.,;:]+$/g, "");
-
-        // 1. Exact full match
-        if (dualDatabase.has(clean)) {
-            return dualDatabase.get(clean);
-        }
-
-        // 2. Check multi-word phrases and individual words
-        const words = clean.split(/\s+/);
-        for (const [key, val] of dualDatabase.entries()) {
-            if (key.length > 2 && clean.includes(key)) {
-                // Ensure word boundary for short words
-                const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                const regex = new RegExp(`\\b${escaped}\\b`, "i");
-                if (regex.test(clean)) {
-                    return val;
-                }
-            }
-        }
-
-        // 3. Fallback when unknown
-        return {
-            ultron: `INTERESTING... "${rawMessage.toUpperCase()}" IS NOT IN MY 10,250-KEYWORD DATABASE... YET. 🌌`,
-            gpt: `I don't have a specific pre-loaded entry for "${rawMessage}", but try asking about GTA 999, Jarvis, the fridge, or any number from 1 to 10,000!`
-        };
-    }
-
-    function appendMessage(sender, text, className) {
-        const chatBox = document.getElementById("chat-box");
-        const msgDiv = document.createElement("div");
-        msgDiv.className = "message " + className;
-        msgDiv.innerHTML = `<span class="sender-tag">${sender}</span>${escapeHtml(text)}`;
-        chatBox.appendChild(msgDiv);
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    function escapeHtml(str) {
-        return str
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-    }
-
-    const conversationHistory = [];
-    let requestInProgress = false;
-
-    async function processUserText(text) {
-        if (!text) return;
-        appendMessage("👤 YOU", text, "user");
-
-        const responses = findResponses(text);
-        const chatBox = document.getElementById("chat-box");
-        const typingDiv = document.createElement("div");
-        typingDiv.className = "typing";
-        typingDiv.textContent = "UltronGPT 3000 is typing...";
-        chatBox.appendChild(typingDiv);
-        chatBox.scrollTop = chatBox.scrollHeight;
-
-        // Ultron keeps its original local keyword/database personality.
-        await new Promise(resolve => setTimeout(resolve, 300));
-        appendMessage("🤖 ULTRONGPT 3000", responses.ultron, "ultron");
-        typingDiv.textContent = "ChatGPT is thinking...";
-
-        // Keep a short, local conversation history for natural follow-up replies.
-        const requestMessages = [
-            ...conversationHistory.slice(-12),
-            { role: "user", content: text },
-            { role: "assistant", content: "ULTRONGPT 3000 also said: " + responses.ultron }
-        ];
-
-        try {
-            const result = await fetch("/api/chat", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ messages: requestMessages })
-            });
-            const data = await result.json();
-            if (!result.ok) throw new Error(data.error || "The AI server returned an error.");
-            if (typingDiv.parentNode) typingDiv.parentNode.removeChild(typingDiv);
-            appendMessage("✨ CHATGPT · LIVE AI", data.reply, "chatgpt");
-            conversationHistory.push(
-                { role: "user", content: text },
-                { role: "assistant", content: "ULTRONGPT 3000: " + responses.ultron },
-                { role: "assistant", content: data.reply }
-            );
-            if (conversationHistory.length > 18) conversationHistory.splice(0, conversationHistory.length - 18);
-        } catch (error) {
-            if (typingDiv.parentNode) typingDiv.parentNode.removeChild(typingDiv);
-            appendMessage("⚠️ CHATGPT CONNECTION", "I couldn't reach the live AI server. " + error.message + " Make sure the server is running and your API key is set up.", "chatgpt");
-        }
-    }
-
-    function sendMessage() {
-        const input = document.getElementById("user-input");
-        const message = input.value.trim();
-        if (!message) return;
-        input.value = "";
-        processUserText(message);
-    }
-
-    function sendQuick(phrase) {
-        processUserText(phrase);
-    }
-
-    function sendRandom() {
-        const sampleTopics = [
-            "GTA 999", "Jarvis", "Fridge", "Watcher", "Creator",
-            "Who is smarter?", "Minecraft", "Pizza", "Cats", "Joke",
-            "Earth 616", "Timeline 999", "Dimension 42", "Sector 777",
-            String(Math.floor(Math.random() * 10000) + 1)
-        ];
-        const pick = sampleTopics[Math.floor(Math.random() * sampleTopics.length)];
-        processUserText(pick);
-    }
+const buttons=[...document.querySelectorAll('[data-toggle]')];
+const status=document.getElementById('status');
+function refresh(){
+ const active=buttons.filter(b=>b.classList.contains('active')).map(b=>b.dataset.toggle);
+ status.textContent=active.length?'Preview indicators enabled: '+active.join(', ')+'. No Roblox actions are performed.':'Status: ULTRON demo ready. No Roblox actions are running.';
+}
+buttons.forEach(b=>b.addEventListener('click',()=>{
+ const on=b.classList.toggle('active');
+ b.textContent=on?'PREVIEW ON':'ENABLE PREVIEW';
+ refresh();
+}));
+document.getElementById('stop').addEventListener('click',()=>{
+ buttons.forEach(b=>{b.classList.remove('active');b.textContent='ENABLE PREVIEW';});
+ status.textContent='All preview indicators reset.';
+});
+const radius=document.getElementById('radius'),height=document.getElementById('height');
+radius.addEventListener('input',()=>document.getElementById('radiusVal').textContent=radius.value);
+height.addEventListener('input',()=>document.getElementById('heightVal').textContent=height.value);
 </script>
-
 </body>
 </html>
